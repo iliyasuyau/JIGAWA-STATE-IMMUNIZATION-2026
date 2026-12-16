@@ -1,54 +1,42 @@
-# 1. Ages
-ages = [19, 22, 19, 24, 20, 25, 26, 24, 25, 24]
-
-ages.sort()
-print("Sorted:", ages)  # [19, 19, 20, 22, 24, 24, 24, 25, 25, 26]
-print("Min:", min(ages))  # 19
-print("Max:", max(ages))  # 26
-
-# Add min and max again
-ages.append(min(ages))
-ages.append(max(ages))
-ages.sort()
-print("After adding:", ages)
-
-# Median
-n = len(ages)  # 12
-median = (ages[n//2 - 1] + ages[n//2]) / 2
-print("Median:", median)  # 24.0
-
-# Average
-average = sum(ages) / len(ages)
-print("Average:", average)  # 23.0
-
-# Range
-range_age = max(ages) - min(ages)
-print("Range:", range_age)  # 7
-
-# Compare
-print("min - average:", abs(min(ages) - average))  # 4.0
-print("max - average:", abs(max(ages) - average))  # 3.0
-
-# 2. Countries - you need the countries list from the course
-# countries = [...]
-
-# Middle country(ies)
-# if len(countries) % 2 == 1:
-#     print(countries[len(countries)//2])
-# else:
-#     print(countries[len(countries)//2 - 1], countries[len(countries)//2])
-
-# Divide into two equal lists, first half gets one more if odd
-# mid = (len(countries) + 1) // 2
-# first_half = countries[:mid]
-# second_half = countries[mid:]
-# print(first_half)
-# print(second_half)
-
-# 3. Unpack
-countries_2 = ['China', 'Russia', 'USA', 'Finland', 'Sweden', 'Norway', 'Denmark']
-china, russia, usa, *scandic = countries_2
-print(china)  # China
-print(russia)  # Russia
-print(usa)  # USA
-print(scandic)  # ['Finland', 'Sweden', 'Norway', 'Denmark']
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jigawa Immunization Dashboard 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:0;padding:15px}
+h1{text-align:center;color:#0b5e2e}
+.card{background:white;padding:15px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#0b5e2e;color:white}
+.bar{height:10px;background:#e0e0e0;border-radius:5px;overflow:hidden}
+.fill{height:100%;background:#0b9e4a}
+</style>
+</head>
+<body>
+<h1>💉 Jigawa Immunization Dashboard 2026</h1>
+<p style="text-align:center">27 LGAs | Target vs Fully Immunized</p>
+<div class="card"><canvas id="chart"></canvas></div>
+<div class="card">
+<h3>📋 LGA Table - Coverage %</h3>
+<table id="table"><tr><th>LGA</th><th>Target</th><th>Fully</th><th>Coverage</th></tr></table>
+</div>
+<script>
+const data=[
+["Auyo",5200,3250],["Babura",4800,3100],["Birnin Kudu",6100,4100],["Birniwa",4500,2800],["Buji",3900,2400],["Dutse",7200,4900],["Gagarawa",3600,2200],["Garki",5100,3400],["Gumel",4300,2800],["Guri",3400,2100],["Gwaram",5800,3800],["Gwiwa",5000,2600],["Hadejia",6700,4500],["Jahun",5400,3600],["Kafin Hausa",4900,3100],["Kaugama",4200,2700],["Kazaure",5600,3700],["Kiri Kasama",3800,2300],["Kiyawa",4700,3100],["Maigatari",4100,2600],["Malam Madori",4400,2800],["Miga",4000,2500],["Ringim",5300,3500],["Roni",3700,2300],["Sule Tankarkar",4600,3000],["Taura",4800,3100],["Yankwashi",3300,2000]
+];
+const labels=data.map(d=>d[0]);
+const cov=data.map(d=>Math.round(d[2]/d[1]*100));
+new Chart(document.getElementById('chart'),{type:'bar',data:{labels:labels,[STRIPPED] %',data:cov,[STRIPPED]
+let html="";
+data.forEach(d=>{
+let p=Math.round(d[2]/d[1]*100);
+html+=`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${p}% <div class="bar"><div class="fill" style="width:${p}%"></div></div></td></tr>`;
+});
+document.getElementById('table').innerHTML+=html;
+</script>
+</body>
+</html>
