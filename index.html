@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Childhood Immunization Coverage in Jigawa State - ILIYASU YAU</title>
+<title>Childhood Immunization Coverage in Jigawa State: A Data Science Approach - ILIYASU YAU</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f4f6f4;margin:0;padding:10px;color:#222;line-height:1.7}
 .card{background:#fff;max-width:950px;margin:12px auto;padding:22px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-h1{color:#0b5e2e;text-align:center;font-size:26px;line-height:1.3}
+h1{color:#0b5e2e;text-align:center;font-size:24px;line-height:1.3}
 h2{color:#0b5e2e;border-bottom:2px solid #0b5e2e;padding-bottom:6px;margin-top:10px}
 h3{color:#0b5e2e;text-align:center}
 input,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
@@ -27,233 +27,68 @@ pre{background:#f0f0f0;padding:15px;overflow:auto;border-radius:8px;font-size:12
 .success{background:#d4edda;border-left:6px solid #0b5e2e;padding:14px;border-radius:8px;margin:12px 0}
 .child{border:1px solid #ddd;padding:14px;border-radius:10px;margin:10px 0}
 .flow{background:#fff;border:2px dashed #0b5e2e;padding:15px;border-radius:10px;text-align:center;font-weight:bold;margin:12px 0}
+.fac{border:1px solid #0b5e2e;background:#fff;padding:12px;border-radius:8px;margin:8px 0}
+.settle{background:#fff3cd;border:1px solid #f2a900;padding:10px;border-radius:8px;margin:6px 0}
 </style>
 </head>
 <body>
 
-<!-- COVER PAGE -->
 <div class="card center">
-<h1>CHILDHOOD IMMUNIZATION COVERAGE IN JIGAWA STATE</h1>
+<h1>CHILDHOOD IMMUNIZATION COVERAGE IN JIGAWA STATE: A DATA SCIENCE APPROACH</h1>
 <p><b>Finding the Problem with Data Science<br>& Solving it with Technology</b></p>
-<p><b>JIGAWA IMMUNIZATION TRACKER SYSTEM</b></p>
-<br>
+<p><b>JIGAWA IMMUNIZATION TRACKER SYSTEM</b></p><br>
 <p><b>By</b><br><b>ILIYASU YAU</b></p>
-<p>KIA FOUNDATION PROGRAMME - COHORT ONE - JIGAWA STATE</p>
-<p>2026</p>
+<p>KIA FOUNDATION PROGRAMME - COHORT ONE PROJECT- JIGAWA STATE</p><p>2026</p>
 <p>Supervisor: <b>Dr. Falalu Lawan Ibrahim</b></p>
 </div>
 
-<!-- ABSTRACT -->
-<div class="card">
-<h2>ABSTRACT</h2>
-<p>This project used <b>real RIRA Plus data</b> for all 27 LGAs in Jigawa State to find the real problem in childhood immunization, and built a <b>Technology Solution</b> to solve it.</p>
-<div class="kpi">
-<div style="background:#0b5e2e"><b>54.3%</b>Fully Immunized</div>
-<div style="background:#f2a900;color:#000"><b>37.5%</b>Partially Immunized</div>
-<div style="background:#d64541"><b>6.5%</b>Not Immunized</div>
-<div style="background:#333"><b>101.4%</b>DHIS Reported</div>
-</div>
-<p><b>Problem Found:</b> 37.5% of children started vaccine but did not complete it. DHIS reports 101.4% but real coverage is 54.3%. Malam Madori is lowest at 16.7%, Roni is highest at 98.3%.</p>
-<p><b>Technology Built:</b> <b>Jigawa Immunization Tracker System</b> - Live Dashboard + Child Registration + SMS Reminder + Red Zone Alert. It helps mothers remember, health workers track children, and JSPHCDA see true data.</p>
-<p><b>Keywords:</b> Immunization, Technology, Tracker, SMS Reminder, Dashboard, Jigawa, Data Science, Python</p>
-</div>
+<div class="card"><h2>ABSTRACT</h2>
+<p>This project used <b>real RIRA Plus data</b> for all 27 LGAs in Jigawa State to find the real problem, and built a <b>Technology Solution</b> to solve it.</p>
+<div class="kpi"><div style="background:#0b5e2e"><b>54.3%</b>Fully Immunized</div><div style="background:#f2a900;color:#000"><b>37.5%</b>Partially Immunized</div><div style="background:#d64541"><b>6.5%</b>Not Immunized</div><div style="background:#333"><b>101.4%</b>DHIS Reported</div></div>
+<p><b>Problem:</b> 37.5% dropout. DHIS 101.4% but real 54.3%. Malam Madori lowest 16.7%, Roni highest 98.3%.</p>
+<p><b>Solution:</b> <b>Jigawa Immunization Tracker System</b> - Live Dashboard + LGA → Ward → Facility → Settlement + Child Registration + SMS Reminder + Red Zone Alert.</p>
+<p><b>Keywords:</b> Immunization, Dropout, DHIS, Tracker, SMS Reminder, Dashboard, Jigawa, Data Science, Python</p></div>
 
-<!-- CHAPTER ONE -->
-<div class="card">
-<h2>CHAPTER ONE - INTRODUCTION</h2>
-<p><b>1.1 Background:</b> Immunization prevents Measles, Polio, Diphtheria, Tetanus and Tuberculosis. The National Programme on Immunization gives vaccines free at PHCs. NDHS 2018 showed Jigawa at 23.8%. NDHS 2024 showed 56.9%. Still below 80% national target.</p>
-<p><b>1.2 Problem Statement:</b> Many children start vaccine but do not complete it. Mothers forget return date. Health workers use paper, they lose track. DHIS reports over 100% in many LGAs, but survey shows lower. Nobody knows the true status until survey is done.</p>
-<p><b>1.3 Why Technology?</b> Paper cannot remind a mother. Paper cannot alert JSPHCDA that Malam Madori is 16.7%. Technology can remind, track and alert automatically.</p>
-<p><b>1.4 Aim:</b> To find the problem using Data Science, and build a Technology System to solve it.</p>
-<p><b>1.5 Objectives:</b><br>1. To determine Fully, Partially and Not Immunized coverage in Jigawa.<br>2. To compare all 27 LGAs and find low LGAs.<br>3. To compare RIRA vs DHIS data.<br>4. To design and build Jigawa Immunization Tracker System.<br>5. To test the Tracker with real data.</p>
-<p><b>1.6 Research Questions:</b><br>1. What is the Fully Immunized coverage?<br>2. Which LGA is highest and which is lowest?<br>3. Does DHIS match RIRA?<br>4. Can Technology solve the dropout problem?</p>
-</div>
+<div class="card"><h2>CHAPTER ONE - INTRODUCTION</h2>
+<p><b>1.1 Background:</b> Immunization prevents Measles, Polio, Diphtheria, Tetanus, Tuberculosis. NDHS 2018 Jigawa 23.8%. NDHS 2024 56.9%. Still below 80% target.</p>
+<p><b>1.2 Problem Statement:</b> High Dropout + False DHIS Data. Mothers forget return date. Health workers use paper. DHIS over 100% but survey lower.</p>
+<p><b>1.3 Aim:</b> To find problem with Data Science, and build Tracker System with SMS Reminder to solve High Dropout and False DHIS Data.</p>
+<p><b>1.4 Objectives:</b> 1) Determine Fully, Partially, Not coverage. 2) Compare 27 LGAs. 3) Compare RIRA vs DHIS. 4) Build Tracker with LGA → Ward → Facility → Settlement. 5) Test Tracker.</p></div>
 
-<!-- CHAPTER TWO -->
-<div class="card">
-<h2>CHAPTER TWO - LITERATURE REVIEW</h2>
-<p>WHO says immunization saves 2-3 million lives yearly. Nigeria NDHS 2018: 31% fully immunized nationally. Jigawa NDHS 2018: 23.8%. NDHS 2024: 56.9%.</p>
-<p><b>Factors affecting coverage:</b> Distance to PHC, ANC attendance, place of delivery, mother's education, health worker attitude, RI Register availability, Jakadan Lafiya.</p>
-<p><b>Technology in other countries:</b> Kenya and India used SMS Reminder and completion increased by 20-30%. Bangladesh used digital tracking and dropout reduced.</p>
-<p><b>DHIS vs Survey:</b> DHIS often over-reports due to wrong target population and double counting. RIRA (house-to-house survey) is more accurate. This study compares both for all 27 LGAs.</p>
-<p><b>Gap in Literature:</b> Past projects only analysed data. This project analyses data AND builds a Technology Solution.</p>
-</div>
+<div class="card"><h2>CHAPTER TWO - LITERATURE REVIEW</h2>
+<p>WHO: Immunization saves 2-3 million lives yearly. NDHS 2018 Nigeria 31%, Jigawa 23.8%. NDHS 2024 Jigawa 56.9%.</p>
+<p><b>Factors:</b> Distance to PHC, ANC, place of delivery, mother education, RI Register, Jakadan Lafiya, Settlement distance.</p>
+<p><b>Technology:</b> Kenya, India SMS Reminder increased completion 20-30%. Bangladesh digital tracking reduced dropout.</p>
+<p><b>Gap:</b> Past projects only analysed data. This project analyses + builds Solution.</p></div>
 
-<!-- CHAPTER THREE -->
-<div class="card">
-<h2>CHAPTER THREE - METHODOLOGY AND SYSTEM DESIGN</h2>
-<p><b>3.1 Research Design:</b> Quantitative, descriptive, Data Science and System Development.</p>
-<p><b>3.2 data:[STRIPPED] Real file <b>RIRA_Plus_Jigawa_27_LGAs.csv</b> - 27 LGAs. Variables: Fully, Partially, Not Immunized, DHIS Coverage, RI Register, Jakadan Lafiya, Skilled Birth, Contraceptive, Breastfeeding, Vitamin A.</p>
-<p><b>3.3 Tools:</b> Python + Pandas for Analysis. HTML + CSS + JavaScript for Tracker Prototype.</p>
-<p><b>3.4 Analysis:</b> Mean = Sum / 27. DHIS - RIRA = Over-reporting. LGAs sorted from highest to lowest. Red Zone = Below 50%, Yellow = 50-79%, Green = 80% and above.</p>
-<p><b>3.5 System Design - How Tracker Works:</b></p>
-<div class="flow">MOTHER + CHILD REGISTERED AT PHC<br>↓<br>SYSTEM SAVES NEXT VACCINE DATE<br>↓<br>SMS REMINDER SENT TO MOTHER<br>↓<br>CHILD VACCINATED → DASHBOARD UPDATED<br>↓<br>IF LGA BELOW 50% → RED ALERT TO JSPHCDA</div>
-<p><b>3.6 System Features:</b> 1) Live Dashboard 2) LGA Search 3) Child Registration 4) SMS Reminder 5) Red Zone Alert</p>
-</div>
+<div class="card"><h2>CHAPTER THREE - METHODOLOGY AND SYSTEM DESIGN</h2>
+<p><b>3.1 Design:</b> Quantitative + System Development. <b>3.2 data:[STRIPPED] RIRA_Plus_Jigawa_27_LGAs.csv - 27 LGAs.</p>
+<p><b>3.3 Tools:</b> Python + Pandas for Analysis. HTML + CSS + JavaScript for Tracker.</p>
+<p><b>3.4 Analysis:</b> Mean = Sum / 27. DHIS - RIRA = Over-reporting. Red Zone &lt;50%, Yellow 50-79%, Green 80%+.</p>
+<div class="flow">SELECT LGA → SELECT WARD → SELECT FACILITY → SELECT SETTLEMENT<br>↓<br>REGISTER CHILD AT THAT SETTLEMENT<br>↓<br>SMS REMINDER SENT TO MOTHER<br>↓<br>IF LGA BELOW 50% → RED ALERT</div>
+<p><b>3.5 Features:</b> 1) Live Dashboard 2) LGA → Ward → Facility → Settlement Menu 3) Child Registration 4) SMS Reminder 5) Red Zone Alert</p></div>
 
-<!-- CHAPTER FOUR -->
-<div class="card">
-<h2>CHAPTER FOUR - RESULTS AND TECHNOLOGY SOLUTION</h2>
-<p><b>4.1 Summary Table</b></p>
-<table>
-<tr><th>Indicator</th><th>Average %</th><th>Remark</th></tr>
-<tr><td>Fully Immunized (RIRA)</td><td>54.3%</td><td>Below Target</td></tr>
-<tr><td>Partially Immunized</td><td>37.5%</td><td>Main Problem - Dropout</td></tr>
-<tr><td>Not Immunized</td><td>6.5%</td><td>Never Started</td></tr>
-<tr><td>DHIS Reported</td><td>101.4%</td><td>Over-Reported by 47.1%</td></tr>
-<tr><td>RI Register Availability</td><td>76.2%</td><td>Needs Improvement</td></tr>
-<tr><td>Jakadan Lafiya Availability</td><td>85.2%</td><td>Good</td></tr>
-</table>
+<div class="card"><h2>CHAPTER FOUR - RESULTS AND TECHNOLOGY SOLUTION</h2>
+<table><tr><th>Indicator</th><th>Average %</th><th>Remark</th></tr><tr><td>Fully (RIRA)</td><td>54.3%</td><td>Below Target</td></tr><tr><td>Partially</td><td>37.5%</td><td>Main Problem - Dropout</td></tr><tr><td>Not Immunized</td><td>6.5%</td><td>Never Started</td></tr><tr><td>DHIS Reported</td><td>101.4%</td><td>False Data - Over by 47.1%</td></tr></table>
 
-<div class="box"><h3>FIGURE 1 - IMMUNIZATION STATUS IN JIGAWA STATE</h3>
+<div class="box"><h3>FIGURE 1 - IMMUNIZATION STATUS</h3>
 <div class="row"><span class="lbl">Fully Immunized</span><div class="barrow"><div class="track"><div class="fill" style="width:54.3%;background:#0b5e2e"></div></div><span class="val">54.3%</span></div></div>
-<div class="row"><span class="lbl">Partially Immunized</span><div class="barrow"><div class="track"><div class="fill" style="width:37.5%;background:#f2a900"></div></div><span class="val">37.5%</span></div></div>
-<div class="row"><span class="lbl">Not Immunized</span><div class="barrow"><div class="track"><div class="fill" style="width:6.5%;background:#d64541"></div></div><span class="val">6.5%</span></div></div>
-</div>
+<div class="row"><span class="lbl">Partially</span><div class="barrow"><div class="track"><div class="fill" style="width:37.5%;background:#f2a900"></div></div><span class="val">37.5%</span></div></div>
+<div class="row"><span class="lbl">Not Immunized</span><div class="barrow"><div class="track"><div class="fill" style="width:6.5%;background:#d64541"></div></div><span class="val">6.5%</span></div></div></div>
 
-<div class="box"><h3>FIGURE 2 - RIRA (REAL) vs DHIS (REPORTED) vs TARGET</h3>
-<div class="row"><span class="lbl">RIRA - Real Coverage</span><div class="barrow"><div class="track"><div class="fill" style="width:54.3%;background:#0b5e2e"></div></div><span class="val">54.3%</span></div></div>
+<div class="box"><h3>FIGURE 2 - RIRA vs DHIS vs TARGET</h3>
+<div class="row"><span class="lbl">RIRA - Real</span><div class="barrow"><div class="track"><div class="fill" style="width:54.3%;background:#0b5e2e"></div></div><span class="val">54.3%</span></div></div>
 <div class="row"><span class="lbl">DHIS - Reported</span><div class="barrow"><div class="track"><div class="fill" style="width:100%;background:#d64541"></div></div><span class="val">101.4%</span></div></div>
-<div class="row"><span class="lbl">National Target</span><div class="barrow"><div class="track"><div class="fill" style="width:80%;background:#333"></div></div><span class="val">80.0%</span></div></div>
-</div>
+<div class="row"><span class="lbl">National Target</span><div class="barrow"><div class="track"><div class="fill" style="width:80%;background:#333"></div></div><span class="val">80.0%</span></div></div></div>
 
 <div class="box"><h3>FIGURE 3 - TOP 5 LGAs</h3>
 <div class="row"><span class="lbl">Roni</span><div class="barrow"><div class="track"><div class="fill" style="width:98.3%;background:#0b5e2e"></div></div><span class="val">98.3%</span></div></div>
 <div class="row"><span class="lbl">Taura</span><div class="barrow"><div class="track"><div class="fill" style="width:98.3%;background:#0b5e2e"></div></div><span class="val">98.3%</span></div></div>
 <div class="row"><span class="lbl">Auyo</span><div class="barrow"><div class="track"><div class="fill" style="width:95%;background:#0b5e2e"></div></div><span class="val">95.0%</span></div></div>
 <div class="row"><span class="lbl">Kaugama</span><div class="barrow"><div class="track"><div class="fill" style="width:93.3%;background:#0b5e2e"></div></div><span class="val">93.3%</span></div></div>
-<div class="row"><span class="lbl">Dutse</span><div class="barrow"><div class="track"><div class="fill" style="width:85%;background:#0b5e2e"></div></div><span class="val">85.0%</span></div></div>
-</div>
+<div class="row"><span class="lbl">Dutse</span><div class="barrow"><div class="track"><div class="fill" style="width:85%;background:#0b5e2e"></div></div><span class="val">85.0%</span></div></div></div>
 
-<div class="box"><h3>FIGURE 4 - BOTTOM 5 LGAs - NEED URGENT HELP</h3>
+<div class="box"><h3>FIGURE 4 - BOTTOM 5 LGAs</h3>
 <div class="row"><span class="lbl">Malam Madori</span><div class="barrow"><div class="track"><div class="fill" style="width:16.7%;background:#d64541"></div></div><span class="val">16.7%</span></div></div>
 <div class="row"><span class="lbl">Jahun</span><div class="barrow"><div class="track"><div class="fill" style="width:21.7%;background:#d64541"></div></div><span class="val">21.7%</span></div></div>
-<div class="row"><span class="lbl">Sule Tankarkar</span><div class="barrow"><div class="track"><div class="fill" style="width:23.3%;background:#d64541"></div></div><span class="val">23.3%</span></div></div>
-<div class="row"><span class="lbl">Kirikasama</span><div class="barrow"><div class="track"><div class="fill" style="width:31.7%;background:#d64541"></div></div><span class="val">31.7%</span></div></div>
-<div class="row"><span class="lbl">Garki</span><div class="barrow"><div class="track"><div class="fill" style="width:33.3%;background:#d64541"></div></div><span class="val">33.3%</span></div></div>
-</div>
-
-<div class="box"><h3>FIGURE 5 - ALL 27 LGAs - FULLY IMMUNIZED (RIRA)</h3>
-<div id="allLGAs"></div>
-</div>
-
-<div class="box"><h3>FIGURE 6 - PARTIALLY IMMUNIZED - TOP 5 (DID NOT COMPLETE)</h3>
-<div class="row"><span class="lbl">Sule Tankarkar</span><div class="barrow"><div class="track"><div class="fill" style="width:73.3%;background:#d64541"></div></div><span class="val">73.3%</span></div></div>
-<div class="row"><span class="lbl">Buji</span><div class="barrow"><div class="track"><div class="fill" style="width:70%;background:#d64541"></div></div><span class="val">70.0%</span></div></div>
-<div class="row"><span class="lbl">Gumel</span><div class="barrow"><div class="track"><div class="fill" style="width:65%;background:#e67e22"></div></div><span class="val">65.0%</span></div></div>
-<div class="row"><span class="lbl">Miga</span><div class="barrow"><div class="track"><div class="fill" style="width:65%;background:#e67e22"></div></div><span class="val">65.0%</span></div></div>
-<div class="row"><span class="lbl">Gwaram</span><div class="barrow"><div class="track"><div class="fill" style="width:58.3%;background:#e67e22"></div></div><span class="val">58.3%</span></div></div>
-</div>
-
-<div class="box"><h3>FIGURE 7 - DHIS vs RIRA - BIGGEST GAP</h3>
-<div class="row"><span class="lbl">Buji DHIS</span><div class="barrow"><div class="track"><div class="fill" style="width:100%;background:#d64541"></div></div><span class="val">118.4%</span></div></div>
-<div class="row"><span class="lbl">Buji RIRA - Real</span><div class="barrow"><div class="track"><div class="fill" style="width:50%;background:#0b5e2e"></div></div><span class="val">50.0%</span></div></div>
-<div class="row"><span class="lbl">Sule Tankarkar DHIS</span><div class="barrow"><div class="track"><div class="fill" style="width:100%;background:#d64541"></div></div><span class="val">115.8%</span></div></div>
-<div class="row"><span class="lbl">Sule Tankarkar RIRA - Real</span><div class="barrow"><div class="track"><div class="fill" style="width:23.3%;background:#0b5e2e"></div></div><span class="val">23.3%</span></div></div>
-</div>
-
-<p><b>4.2 Discussion:</b> 1) Average is still low at 54.3%, below 80% target. 2) Inequality is very high: 98.3% vs 16.7%. 3) DHIS over-reports by 47.1%, it hides the real problem. 4) Partially 37.5% is the main problem - dropout, not refusal.</p>
-
-<h2>🚀 4.3 TECHNOLOGY SOLUTION - JIGAWA IMMUNIZATION TRACKER SYSTEM</h2>
-<p>Try the system below - it is live and working:</p>
-
-<div class="box"><h3>🔍 SEARCH ANY LGA - CHECK STATUS</h3>
-<input type="text" id="search" placeholder="Type LGA... e.g. Malam Madori, Roni, Dutse" onkeyup="searchLGA()">
-<div id="searchResult"></div>
-<button onclick="showLGA('Roni',98.3,5,0)">Check Roni - Best LGA</button>
-<button onclick="showLGA('Malam Madori',16.7,25,10)" style="background:#d64541">Check Malam Madori - Red Zone</button>
-</div>
-
-<div class="box"><h3>👶 REGISTER NEW CHILD - TRACKER</h3>
-<p>Health worker registers child. System will track and remind mother.</p>
-<input type="text" id="childName" placeholder="Child Name e.g. Fatima Musa">
-<select id="lgaSelect"><option>Malam Madori</option><option>Jahun</option><option>Sule Tankarkar</option><option>Kirikasama</option><option>Garki</option><option>Roni</option><option>Taura</option><option>Auyo</option><option>Dutse</option><option>Others - All 27 LGAs</option></select>
-<select id="vaccine"><option>BCG - At Birth</option><option>Penta 1 - 6 Weeks</option><option>Penta 2 - 10 Weeks</option><option>Penta 3 - 14 Weeks</option><option>Measles - 9 Months</option></select>
-<input type="date" id="nextDate">
-<input type="text" id="phone" placeholder="Mother Phone Number e.g. 0803...">
-<button onclick="addChild()">✅ REGISTER CHILD + SET SMS REMINDER</button>
-<div id="childMsg"></div><div id="childList"></div>
-</div>
-
-<div class="box"><h3>📱 SMS REMINDER SYSTEM</h3>
-<p style="background:#fff;padding:14px;border-radius:8px;border:1px solid #ccc">Hello Hajiya, your child Fatima has Measles vaccine tomorrow at Malam Madori PHC. Please come by 9am. Vaccine is FREE. - Jigawa Immunization Tracker</p>
-<button onclick="sendSMS()">📩 SEND TEST SMS REMINDER</button>
-<div id="smsMsg"></div>
-</div>
-
-<div class="alert"><b>⚠️ LIVE ALERT:</b> 5 LGAs are in RED ZONE (Below 50%). Malam Madori 16.7% needs URGENT outreach today!</div>
-
-<p><b>4.4 How Technology Helps Community:</b><br>1) <b>Mother:</b> SMS reminder - ba za ta manta ba.<br>2) <b>Health Worker:</b> List na yaran da suka rage, ba takarda ba.<br>3) <b>JSPHCDA:</b> Live Dashboard - suna ganin gaskiya, ba DHIS na karya ba.<br>4) <b>Community:</b> Red Zone LGAs suna samun outreach da wuri.</p>
-</div>
-
-<!-- CHAPTER FIVE -->
-<div class="card">
-<h2>CHAPTER FIVE - SUMMARY, CONCLUSION AND RECOMMENDATIONS</h2>
-<p><b>5.1 Summary:</b> Fully 54.3%, Partially 37.5%, Not 6.5%, DHIS 101.4%. Problem = dropout + wrong data. Solution = Tracker System built and tested.</p>
-<p><b>5.2 Conclusion:</b> 1) Data Science found real problem. 2) Technology can solve it - Tracker tracks, reminds, alerts. 3) If JSPHCDA uses Tracker, Partially will reduce, Fully will increase to 80%.</p>
-<p><b>5.3 Recommendations:</b><br>1) <b>JSPHCDA:</b> Adopt Tracker in all 27 LGAs, start with 5 Red Zone LGAs.<br>2) <b>LGA Officers:</b> Register every child, use SMS reminder, track partially immunized.<br>3) <b>Health Workers:</b> Update Tracker daily, fix RI Register - Birnin Kudu 18.3%.<br>4) <b>Leaders:</b> Educate mothers, support Jakadan Lafiya.<br>5) <b>Government:</b> Provide phones / data, validate DHIS with Tracker, provide roads / transport.</p>
-<p><b>5.4 Limitations:</b> Prototype uses HTML/JS, real SMS gateway needs MTN/Glo API. RIRA is sample, not full DHIS.</p>
-<p><b>5.5 Further Studies:</b> Build mobile app version, connect real SMS API, add Hausa language SMS, full DHIS2 + RIRA full year study.</p>
-</div>
-
-<!-- APPROVAL -->
-<div class="card">
-<h2>APPROVAL PAGE</h2>
-<p>This project has been read and approved as meeting requirements of <b>KIA FOUNDATION PROGRAMME - COHORT ONE - JIGAWA STATE</b></p>
-<p>Student: <b>ILIYASU YAU</b><br>Title: <b>Childhood Immunization Coverage in Jigawa State - Technology Solution</b></p>
-<p><b>Tutor / Supervisor:</b><br><b>Dr. Falalu Lawan Ibrahim</b><br><br>___________________________<br>Signature<br><br>Date: ____ / ____ / ________</p>
-<p><b>Student:</b><br><b>ILIYASU YAU</b><br><br>___________________________<br>Signature<br><br>Date: ____ / ____ / ________</p>
-</div>
-
-<!-- REFERENCES -->
-<div class="card">
-<h2>REFERENCES</h2>
-<p>1. NPC & ICF (2019) NDHS 2018.<br>2. NPC & ICF (2024) NDHS 2024 Jigawa.<br>3. WHO (2024) Immunization Fact Sheet.<br>4. FMOH (2023) NPI Schedule.<br>5. NPHCDA (2023) Routine Immunization Guidelines.<br>6. JSPHCDA (2025) RIRA Plus Survey.<br>7. DHIS2 (2024) NHMIS Reports.<br>8. UNICEF (2024) State of the World's Children.</p>
-</div>
-
-<!-- APPENDIX -->
-<div class="card">
-<h2>APPENDIX - PYTHON CODE</h2>
-<pre>import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.read_csv("RIRA_Plus_Jigawa_27_LGAs.csv")
-
-# 1. Find Average - Main Results
-print("Fully Average:", df['Fully_Immunized_RIRA_pct'].mean()) # 54.32
-print("Partially Average:", df['Partially_Immunized_RIRA_pct'].mean()) # 37.53
-print("DHIS Average:", df['DHIS_Coverage_pct'].mean()) # 101.44
-
-# 2. Loop - Brain of Tracker Alert System
-# This loop checks every LGA and gives RED / YELLOW / GREEN
-for lga, value in zip(df['LGA'], df['Fully_Immunized_RIRA_pct']):
-    if value < 50:
-        print(lga, "RED ZONE - URGENT -", value)
-    elif value >= 80:
-        print(lga, "GREEN - PASSED -", value)
-    else:
-        print(lga, "YELLOW -", value)
-
-# 3. Find DHIS Gap
-df['DHIS_minus_RIRA'] = df['DHIS_Coverage_pct'] - df['Fully_Immunized_RIRA_pct']
-print(df[['LGA','DHIS_minus_RIRA']].sort_values('DHIS_minus_RIRA', ascending=False))
-
-# 4. Bar Chart - All 27 LGAs
-plt.bar(df['LGA'], df['Fully_Immunized_RIRA_pct'])
-plt.title('Fully Immunized (RIRA) by LGA - Jigawa')
-plt.xticks(rotation=90); plt.ylabel('%'); plt.show()
-</pre>
-<p><i>Source: RIRA_Plus_Jigawa_27_LGAs.csv - Real data, 27 LGAs.</i></p>
-</div>
-
-<script>
-var data = [["Roni",98.3,5,0],["Taura",98.3,1.67,25],["Auyo",95,1.67,0],["Kaugama",93.3,18.3,0],["Dutse",85,46.7,16.7],["Babura",68.3,8.3,6.7],["Yankwashi",65,43.3,6.7],["Gumel",61.7,65,1.7],["Maigatari",58.3,38.3,0],["Gwiwa",56.7,56.7,3.3],["Hadejia",56.7,43.3,8.3],["Birniwa",55,41.7,1.7],["Kiyawa",55,43.3,0],["Buji",50,70,8.3],["Gagarawa",50,43.3,6.7],["Kafin Hausa",48.3,48.3,3.3],["Birnin Kudu",46.7,36.7,16.7],["Miga",41.7,65,3.3],["Guri",40,40,5],["Kazaure",40,41.7,0],["Gwaram",38.3,58.3,25],["Ringim",38.3,48.3,10],["Garki",33.3,46.7,15],["Kirikasama",31.7,1.67,0],["Sule Tankarkar",23.3,73.3,3.3],["Jahun",21.7,1.67,0],["Malam Madori",16.7,25,10]];
-function getStatus(v){ if(v>=80) return '<span class="badge green">GREEN - PASSED</span>'; if(v>=50) return '<span class="badge yellow">YELLOW</span>'; return '<span class="badge red">RED - URGENT</span>'; }
-function showLGA(name,fully,partially,notv){ var html='<div class="box"><h3>'+name+'</h3><p>Fully: <b>'+fully+'%</b> '+getStatus(fully)+'</p><div class="barrow"><div class="track"><div class="fill" style="width:'+fully+'%;background:'+(fully>=80?'#0b5e2e':fully>=50?'#f2a900':'#d64541')+'"></div></div><span class="val">'+fully+'%</span></div><p>Partially: '+partially+'% | Not: '+notv+'%</p>'; if(fully<50){ html+='<div class="alert"><b>🚨 ACTION:</b> Send outreach to '+name+' TODAY. '+partially+'% did not complete.</div><button onclick="sendSMS()">📩 SEND SMS ALERT TO '+name+'</button>'; } else { html+='<div class="success"><b>✅ GOOD:</b> '+name+' is doing well!</div>'; } html+='</div>'; document.getElementById('searchResult').innerHTML=html; }
-function searchLGA(){ var q=document.getElementById('search').value.toLowerCase(); if(q.length<2) return; for(var i=0;i<data.length;i++){ if(data[i][0].toLowerCase().includes(q)){ showLGA(data[i][0],data[i][1],data[i][2],data[i][3]); return; } } document.getElementById('searchResult').innerHTML='<p>No LGA found. Try: Roni, Malam Madori, Dutse</p>'; }
-function renderAll(){ var h=''; for(var i=0;i<data.length;i++){ var v=data[i][1]; var c=v>=80?'#0b5e2e':v>=50?'#f2a900':'#d64541'; h+='<div class="row"><span class="lbl">'+data[i][0]+' '+getStatus(v)+'</span><div class="barrow"><div class="track"><div class="fill" style="width:'+v+'%;background:'+c+'"></div></div><span class="val">'+v+'%</span></div></div>'; } document.getElementById('allLGAs').innerHTML=h; } renderAll();
-function addChild(){ var n=document.getElementById('childName').value; var l=document.getElementById('lgaSelect').value; var v=document.getElementById('vaccine').value; var d=document.getElementById('nextDate').value; var p=document.getElementById('phone').value; if(!n){ alert('Please enter child name'); return; } document.getElementById('childMsg').innerHTML='<div class="success">✅ '+n+' registered! Next: '+v+' on '+d+' at '+l+' PHC. SMS reminder will be sent to '+p+'</div>'; document.getElementById('childList').innerHTML+='<div class="child"><b>'+n+'</b> - '+l+'<br>Next: '+v+' | Date: '+d+'<br><span class="badge yellow">PENDING</span> <button onclick="this.parentElement.innerHTML=\'<b>'+n+'</b> - COMPLETED ✅\'" style="background:#0b5e2e;margin-top:8px">Mark as Vaccinated ✅</button></div>'; }
-function sendSMS(){ document.getElementById('smsMsg').innerHTML='<div class="success">✅ SMS SENT! Mother will receive reminder tomorrow by 8am.</div>'; }
-</script>
-</body>
-</html>
+<div class="
