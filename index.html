@@ -38,14 +38,14 @@ pre{background:#f0f0f0;padding:15px;overflow:auto;border-radius:8px;font-size:12
 <p><b>Finding the Problem with Data Science<br>& Solving it with Technology</b></p>
 <p><b>JIGAWA IMMUNIZATION TRACKER SYSTEM</b></p><br>
 <p><b>By</b><br><b>ILIYASU YAU</b></p>
-<p>KIA FOUNDATION PROGRAMME - COHORT ONE PROJECT- JIGAWA STATE</p><p>2026</p>
+<p>KIA FOUNDATION PROGRAMME - COHORT ONE - JIGAWA STATE</p><p>2026</p>
 <p>Supervisor: <b>Dr. Falalu Lawan Ibrahim</b></p>
 </div>
 
 <div class="card"><h2>ABSTRACT</h2>
 <p>This project used <b>real RIRA Plus data</b> for all 27 LGAs in Jigawa State to find the real problem, and built a <b>Technology Solution</b> to solve it.</p>
 <div class="kpi"><div style="background:#0b5e2e"><b>54.3%</b>Fully Immunized</div><div style="background:#f2a900;color:#000"><b>37.5%</b>Partially Immunized</div><div style="background:#d64541"><b>6.5%</b>Not Immunized</div><div style="background:#333"><b>101.4%</b>DHIS Reported</div></div>
-<p><b>Problem:</b> 37.5% dropout. DHIS 101.4% but real 54.3%. Malam Madori lowest 16.7%, Roni highest 98.3%.</p>
+<p><b>Problem:</b> 37.5% dropout - started but did not complete. DHIS 101.4% but real 54.3% - False Data. Malam Madori lowest 16.7%, Roni highest 98.3%.</p>
 <p><b>Solution:</b> <b>Jigawa Immunization Tracker System</b> - Live Dashboard + LGA → Ward → Facility → Settlement + Child Registration + SMS Reminder + Red Zone Alert.</p>
 <p><b>Keywords:</b> Immunization, Dropout, DHIS, Tracker, SMS Reminder, Dashboard, Jigawa, Data Science, Python</p></div>
 
@@ -91,4 +91,122 @@ pre{background:#f0f0f0;padding:15px;overflow:auto;border-radius:8px;font-size:12
 <div class="box"><h3>FIGURE 4 - BOTTOM 5 LGAs</h3>
 <div class="row"><span class="lbl">Malam Madori</span><div class="barrow"><div class="track"><div class="fill" style="width:16.7%;background:#d64541"></div></div><span class="val">16.7%</span></div></div>
 <div class="row"><span class="lbl">Jahun</span><div class="barrow"><div class="track"><div class="fill" style="width:21.7%;background:#d64541"></div></div><span class="val">21.7%</span></div></div>
-<div class="
+<div class="row"><span class="lbl">Sule Tankarkar</span><div class="barrow"><div class="track"><div class="fill" style="width:23.3%;background:#d64541"></div></div><span class="val">23.3%</span></div></div>
+<div class="row"><span class="lbl">Kirikasama</span><div class="barrow"><div class="track"><div class="fill" style="width:31.7%;background:#d64541"></div></div><span class="val">31.7%</span></div></div>
+<div class="row"><span class="lbl">Garki</span><div class="barrow"><div class="track"><div class="fill" style="width:33.3%;background:#d64541"></div></div><span class="val">33.3%</span></div></div></div>
+
+<div class="box"><h3>FIGURE 5 - ALL 27 LGAs</h3><div id="allLGAs"></div></div>
+
+<h2>🚀 4.3 TECHNOLOGY SOLUTION - TRACKER SYSTEM</h2>
+
+<div class="box"><h3>🔍 STEP 1 - SELECT LGA → WARD → FACILITY → SETTLEMENT</h3>
+<p><b>Select LGA - All 27 LGAs in Menu:</b></p>
+<select id="lgaDropdown" onchange="selectLGA()">
+<option value="">-- Select LGA - All 27 LGAs --</option>
+<option>Roni</option><option>Taura</option><option>Auyo</option><option>Kaugama</option><option>Dutse</option><option>Babura</option><option>Yankwashi</option><option>Gumel</option><option>Maigatari</option><option>Gwiwa</option><option>Hadejia</option><option>Birniwa</option><option>Kiyawa</option><option>Buji</option><option>Gagarawa</option><option>Kafin Hausa</option><option>Birnin Kudu</option><option>Miga</option><option>Guri</option><option>Kazaure</option><option>Gwaram</option><option>Ringim</option><option>Garki</option><option>Kirikasama</option><option>Sule Tankarkar</option><option>Jahun</option><option>Malam Madori</option>
+</select>
+<div id="searchResult"></div>
+<div id="wardSection" style="display:none">
+<p><b>Select Ward in this LGA:</b></p>
+<select id="wardDropdown" onchange="selectWard()"><option value="">-- Select Ward --</option></select>
+<div id="wardResult"></div>
+</div>
+<div id="facilitySection" style="display:none">
+<p><b>Health Facilities + Settlements in this Ward:</b></p>
+<div id="facilityResult"></div>
+</div>
+<button onclick="showLGA('Roni',98.3,5,0)">Check Roni - Best</button>
+<button onclick="showLGA('Malam Madori',16.7,25,10)" style="background:#d64541">Check Malam Madori - Red Zone</button>
+</div>
+
+<div class="box"><h3>👶 STEP 2 - REGISTER NEW CHILD - LGA → WARD → FACILITY → SETTLEMENT</h3>
+<input type="text" id="childName" placeholder="Child Name e.g. Fatima Musa">
+<label class="lbl">1. LGA - Select from Menu (All 27):</label>
+<select id="lgaSelect" onchange="loadRegWards()">
+<option value="">-- Select Child LGA - All 27 LGAs --</option>
+<option>Roni</option><option>Taura</option><option>Auyo</option><option>Kaugama</option><option>Dutse</option><option>Babura</option><option>Yankwashi</option><option>Gumel</option><option>Maigatari</option><option>Gwiwa</option><option>Hadejia</option><option>Birniwa</option><option>Kiyawa</option><option>Buji</option><option>Gagarawa</option><option>Kafin Hausa</option><option>Birnin Kudu</option><option>Miga</option><option>Guri</option><option>Kazaure</option><option>Gwaram</option><option>Ringim</option><option>Garki</option><option>Kirikasama</option><option>Sule Tankarkar</option><option>Jahun</option><option>Malam Madori</option>
+</select>
+<label class="lbl">2. Ward - Will Appear After You Select LGA:</label>
+<select id="regWard" onchange="loadRegFacilities()"><option value="">-- First Select LGA --</option></select>
+<label class="lbl">3. Health Facility + Location - Will Appear After You Select Ward:</label>
+<select id="regFacility" onchange="loadRegSettlements()"><option value="">-- First Select Ward --</option></select>
+<label class="lbl">4. Settlement - Will Appear After You Select Facility:</label>
+<select id="regSettlement"><option value="">-- First Select Facility --</option></select>
+<select id="vaccine"><option>BCG - At Birth</option><option>Penta 1 - 6 Weeks</option><option>Penta 2 - 10 Weeks</option><option>Penta 3 - 14 Weeks</option><option>Measles - 9 Months</option></select>
+<input type="date" id="nextDate">
+<input type="text" id="phone" placeholder="Mother Phone Number e.g. 0803...">
+<button onclick="addChild()">✅ REGISTER CHILD + SET SMS REMINDER</button>
+<div id="childMsg"></div><div id="childList"></div>
+</div>
+
+<div class="box"><h3>📱 SMS REMINDER SYSTEM</h3>
+<p style="background:#fff;padding:14px;border-radius:8px;border:1px solid #ccc">Hello Hajiya, your child Fatima from Malam Madori Town Settlement has Measles vaccine tomorrow at Malam Madori PHC, Malam Madori Ward. Please come by 9am. Vaccine is FREE. - Jigawa Immunization Tracker</p>
+<button onclick="sendSMS()">📩 SEND TEST SMS REMINDER</button><div id="smsMsg"></div></div>
+<div class="alert"><b>⚠️ LIVE ALERT:</b> 5 LGAs are in RED ZONE. Malam Madori 16.7% needs URGENT outreach today!</div>
+</div>
+
+<div class="card"><h2>CHAPTER FIVE - SUMMARY, CONCLUSION</h2>
+<p><b>Summary:</b> Fully 54.3%, Partially 37.5%, Not 6.5%, DHIS 101.4%. Problem = High Dropout + False Data. Solution = Tracker with LGA → Ward → Facility → Settlement + SMS.</p>
+<p><b>Conclusion:</b> Tracker tracks, reminds, alerts. If JSPHCDA uses Tracker, Fully will increase to 80%.</p>
+<p><b>Recommendations:</b> 1) JSPHCDA adopt Tracker in all 27 LGAs, start with Red Zone. 2) Register every child with LGA, Ward, Facility, Settlement. 3) Update Tracker daily. 4) Support Jakadan Lafiya. 5) Validate DHIS with Tracker.</p></div>
+
+<div class="card"><h2>APPROVAL PAGE</h2><p>Student: <b>ILIYASU YAU</b><br>Title: <b>Childhood Immunization Coverage in Jigawa State: A Data Science Approach</b></p><p><b>Supervisor: Dr. Falalu Lawan Ibrahim</b><br><br>___________________________<br>Signature<br><br>Date: ____ / ____ / ________</p></div>
+
+<div class="card"><h2>REFERENCES</h2><p>1. NPC & ICF (2019) NDHS 2018. 2. NPC & ICF (2024) NDHS 2024. 3. WHO (2024). 4. FMOH (2023). 5. NPHCDA (2023). 6. JSPHCDA (2025) RIRA Plus. 7. DHIS2 (2024). 8. UNICEF (2024).</p></div>
+
+<div class="card"><h2>APPENDIX - PYTHON CODE</h2><pre>import pandas as pd
+df = pd.read_csv("RIRA_Plus_Jigawa_27_LGAs.csv")
+print(df['Fully_Immunized_RIRA_pct'].mean()) # 54.32
+for lga, value in zip(df['LGA'], df['Fully_Immunized_RIRA_pct']):
+    if value < 50: print(lga, "RED ZONE", value)
+    elif value >= 80: print(lga, "GREEN", value)
+    else: print(lga, "YELLOW", value)
+</pre></div>
+
+<script>
+var data = [["Roni",98.3,5,0],["Taura",98.3,1.67,25],["Auyo",95,1.67,0],["Kaugama",93.3,18.3,0],["Dutse",85,46.7,16.7],["Babura",68.3,8.3,6.7],["Yankwashi",65,43.3,6.7],["Gumel",61.7,65,1.7],["Maigatari",58.3,38.3,0],["Gwiwa",56.7,56.7,3.3],["Hadejia",56.7,43.3,8.3],["Birniwa",55,41.7,1.7],["Kiyawa",55,43.3,0],["Buji",50,70,8.3],["Gagarawa",50,43.3,6.7],["Kafin Hausa",48.3,48.3,3.3],["Birnin Kudu",46.7,36.7,16.7],["Miga",41.7,65,3.3],["Guri",40,40,5],["Kazaure",40,41.7,0],["Gwaram",38.3,58.3,25],["Ringim",38.3,48.3,10],["Garki",33.3,46.7,15],["Kirikasama",31.7,1.67,0],["Sule Tankarkar",23.3,73.3,3.3],["Jahun",21.7,1.67,0],["Malam Madori",16.7,25,10]];
+var lgaWards = {
+"Dutse": {"Dutse Central": [{n:"Dutse General Hospital", loc:"Dutse Town, Near Emir Palace", settlements:["Dutse Town","Kofar Gabas","Sabon Gari","Kofar Yamma"]}, {n:"Dutse PHC Central", loc:"Dutse Central, Opposite Market", settlements:["Dutse Central","Unguwar Sarki","Kwangwami"]}], "Fagoji": [{n:"Fagoji PHC", loc:"Fagoji Village, Dutse", settlements:["Fagoji","Kargo","Hadejia Road"]}], "Kiyako": [{n:"Kiyako Health Post", loc:"Kiyako, Dutse", settlements:["Kiyako","Garin Dogo","Tudun Wada"]}], "Madobi": [{n:"Madobi PHC", loc:"Madobi, Dutse", settlements:["Madobi","Kafin Madobi","Kukuma"]}]},
+"Malam Madori": {"Malam Madori Central": [{n:"Malam Madori PHC", loc:"Malam Madori Town, Near LGA Secretariat", settlements:["Malam Madori Town","Kofar Gabas","Sabon Gari","Unguwar Makama"]}, {n:"Malam Madori General Hospital", loc:"Malam Madori Town", settlements:["Malam Madori Town","Kofar Yamma","Tudun Wada"]}], "Garin Gabas": [{n:"Garin Gabas PHC", loc:"Garin Gabas Village", settlements:["Garin Gabas","Garin Dogo","Katsalle"]}], "Dunari": [{n:"Dunari Health Post", loc:"Dunari Village", settlements:["Dunari","Jigawa Dunari","Kafin Dunari"]}], "Toni": [{n:"Toni PHC", loc:"Toni Village", settlements:["Toni","Toni Gabas","Toni Yamma"]}]},
+"Roni": {"Roni Central": [{n:"Roni PHC", loc:"Roni Town, Near Market", settlements:["Roni Town","Kofar Gabas","Sabon Gari"]}, {n:"Roni General Hospital", loc:"Roni Town", settlements:["Roni Town","Kofar Yamma"]}], "Kwaikwai": [{n:"Kwaikwai PHC", loc:"Kwaikwai Village", settlements:["Kwaikwai","Kwaikwai Gabas","Dangwale"]}], "Baranda": [{n:"Baranda Health Post", loc:"Baranda Village", settlements:["Baranda","Baranda Gabas","Garin Baranda"]}]},
+"Taura": {"Taura Central": [{n:"Taura PHC", loc:"Taura Town", settlements:["Taura Town","Kofar Gabas","Sabon Gari"]}], "Chukuto": [{n:"Chukuto PHC", loc:"Chukuto Village", settlements:["Chukuto","Chukuto Gabas","Garin Chukuto"]}], "Majiya": [{n:"Majiya PHC", loc:"Majiya Village", settlements:["Majiya","Majiya Gabas","Katsalle"]}]},
+"Auyo": {"Auyo Central": [{n:"Auyo PHC", loc:"Auyo Town", settlements:["Auyo Town","Kofar Gabas","Sabon Gari"]}], "Auyakayi": [{n:"Auyakayi PHC", loc:"Auyakayi Village", settlements:["Auyakayi","Auyakayi Gabas","Garin Auyakayi"]}], "Gama": [{n:"Gama Health Post", loc:"Gama Village", settlements:["Gama","Gama Gabas","Kukuma"]}]},
+"Kaugama": {"Kaugama Central": [{n:"Kaugama PHC", loc:"Kaugama Town", settlements:["Kaugama Town","Kofar Gabas","Sabon Gari"]}], "Dakayawa": [{n:"Dakayawa PHC", loc:"Dakayawa Village", settlements:["Dakayawa","Dakayawa Gabas","Garin Dakayawa"]}], "Askandu": [{n:"Askandu Health Post", loc:"Askandu Village", settlements:["Askandu","Askandu Gabas","Katsalle"]}]},
+"Babura": {"Babura Central": [{n:"Babura PHC", loc:"Babura Town", settlements:["Babura Town","Kofar Gabas","Sabon Gari"]}], "Kanya": [{n:"Kanya PHC", loc:"Kanya Village", settlements:["Kanya","Kanya Gabas","Garin Kanya"]}], "Batali": [{n:"Batali Health Post", loc:"Batali Village", settlements:["Batali","Batali Gabas","Kukuma"]}]},
+"Yankwashi": {"Yankwashi Central": [{n:"Yankwashi PHC", loc:"Yankwashi Town", settlements:["Yankwashi Town","Kofar Gabas","Sabon Gari"]}], "Karkarna": [{n:"Karkarna PHC", loc:"Karkarna Village", settlements:["Karkarna","Karkarna Gabas","Garin Karkarna"]}], "Zungumba": [{n:"Zungumba Health Post", loc:"Zungumba Village", settlements:["Zungumba","Zungumba Gabas","Katsalle"]}]},
+"Gumel": {"Gumel Central": [{n:"Gumel General Hospital", loc:"Gumel Town, Emir Palace Road", settlements:["Gumel Town","Kofar Gabas","Sabon Gari","Unguwar Sarki"]}, {n:"Gumel PHC", loc:"Gumel Town", settlements:["Gumel Town","Kofar Yamma"]}], "Dan Ama": [{n:"Dan Ama PHC", loc:"Dan Ama Village", settlements:["Dan Ama","Dan Ama Gabas","Garin Dan Ama"]}], "Hammado": [{n:"Hammado Health Post", loc:"Hammado Village", settlements:["Hammado","Hammado Gabas","Katsalle"]}]},
+"Maigatari": {"Maigatari Central": [{n:"Maigatari PHC", loc:"Maigatari Town, Border Road", settlements:["Maigatari Town","Kofar Gabas","Sabon Gari"]}], "Kukayasku": [{n:"Kukayasku PHC", loc:"Kukayasku Village", settlements:["Kukayasku","Kukayasku Gabas","Garin Kukayasku"]}], "Galadi": [{n:"Galadi Health Post", loc:"Galadi Village", settlements:["Galadi","Galadi Gabas","Katsalle"]}]},
+"Gwiwa": {"Gwiwa Central": [{n:"Gwiwa PHC", loc:"Gwiwa Town", settlements:["Gwiwa Town","Kofar Gabas","Sabon Gari"]}], "Kore": [{n:"Kore PHC", loc:"Kore Village", settlements:["Kore","Kore Gabas","Garin Kore"]}], "Dangwanki": [{n:"Dangwanki Health Post", loc:"Dangwanki Village", settlements:["Dangwanki","Dangwanki Gabas","Katsalle"]}]},
+"Hadejia": {"Hadejia Central": [{n:"Hadejia General Hospital", loc:"Hadejia Town", settlements:["Hadejia Town","Kofar Gabas","Sabon Gari","Unguwar Sarki"]}, {n:"Hadejia PHC", loc:"Hadejia Town, Market Road", settlements:["Hadejia Town","Kasuwar Kofa"]}], "Kasuwar Kofa": [{n:"Kasuwar Kofa PHC", loc:"Kasuwar Kofa", settlements:["Kasuwar Kofa","Kasuwar Kofa Gabas","Garin Kasuwa"]}], "Gagulmari": [{n:"Gagulmari Health Post", loc:"Gagulmari Village", settlements:["Gagulmari","Gagulmari Gabas","Katsalle"]}]},
+"Birniwa": {"Birniwa Central": [{n:"Birniwa PHC", loc:"Birniwa Town", settlements:["Birniwa Town","Kofar Gabas","Sabon Gari"]}], "Karanka": [{n:"Karanka PHC", loc:"Karanka Village", settlements:["Karanka","Karanka Gabas","Garin Karanka"]}], "Machinamari": [{n:"Machinamari Health Post", loc:"Machinamari Village", settlements:["Machinamari","Machinamari Gabas","Katsalle"]}]},
+"Kiyawa": {"Kiyawa Central": [{n:"Kiyawa PHC", loc:"Kiyawa Town", settlements:["Kiyawa Town","Kofar Gabas","Sabon Gari"]}], "Shuwarin": [{n:"Shuwarin PHC", loc:"Shuwarin Village", settlements:["Shuwarin","Shuwarin Gabas","Garin Shuwarin"]}], "Garko": [{n:"Garko Health Post", loc:"Garko Village", settlements:["Garko","Garko Gabas","Katsalle"]}]},
+"Buji": {"Buji Central": [{n:"Buji PHC", loc:"Buji Town", settlements:["Buji Town","Kofar Gabas","Sabon Gari"]}], "Gantsa": [{n:"Gantsa PHC", loc:"Gantsa Village", settlements:["Gantsa","Gantsa Gabas","Garin Gantsa"]}], "Kukuma": [{n:"Kukuma Health Post", loc:"Kukuma Village", settlements:["Kukuma","Kukuma Gabas","Katsalle"]}]},
+"Gagarawa": {"Gagarawa Central": [{n:"Gagarawa PHC", loc:"Gagarawa Town", settlements:["Gagarawa Town","Kofar Gabas","Sabon Gari"]}], "Madaka": [{n:"Madaka PHC", loc:"Madaka Village", settlements:["Madaka","Madaka Gabas","Garin Madaka"]}], "Garin Chiroma": [{n:"Garin Chiroma Health Post", loc:"Garin Chiroma Village", settlements:["Garin Chiroma","Garin Chiroma Gabas","Katsalle"]}]},
+"Kafin Hausa": {"Kafin Hausa Central": [{n:"Kafin Hausa PHC", loc:"Kafin Hausa Town", settlements:["Kafin Hausa Town","Kofar Gabas","Sabon Gari"]}, {n:"Kafin Hausa General Hospital", loc:"Kafin Hausa Town", settlements:["Kafin Hausa Town","Kofar Yamma"]}], "Dumadumin Toka": [{n:"Dumadumin Toka PHC", loc:"Dumadumin Toka Village", settlements:["Dumadumin Toka","Dumadumin Toka Gabas","Garin Toka"]}], "Mezan": [{n:"Mezan Health Post", loc:"Mezan Village", settlements:["Mezan","Mezan Gabas","Katsalle"]}]},
+"Birnin Kudu": {"Birnin Kudu Central": [{n:"Birnin Kudu General Hospital", loc:"Birnin Kudu Town", settlements:["Birnin Kudu Town","Kofar Gabas","Sabon Gari","Unguwar Sarki"]}, {n:"Birnin Kudu PHC", loc:"Birnin Kudu Town", settlements:["Birnin Kudu Town","Kofar Yamma"]}], "Kantoga": [{n:"Kantoga PHC", loc:"Kantoga Village", settlements:["Kantoga","Kantoga Gabas","Garin Kantoga"]}], "Wurno": [{n:"Wurno Health Post", loc:"Wurno Village", settlements:["Wurno","Wurno Gabas","Katsalle"]}]},
+"Miga": {"Miga Central": [{n:"Miga PHC", loc:"Miga Town", settlements:["Miga Town","Kofar Gabas","Sabon Gari"]}], "Tsakuwawa": [{n:"Tsakuwawa PHC", loc:"Tsakuwawa Village", settlements:["Tsakuwawa","Tsakuwawa Gabas","Garin Tsakuwawa"]}], "Sansani": [{n:"Sansani Health Post", loc:"Sansani Village", settlements:["Sansani","Sansani Gabas","Katsalle"]}]},
+"Guri": {"Guri Central": [{n:"Guri PHC", loc:"Guri Town", settlements:["Guri Town","Kofar Gabas","Sabon Gari"]}], "Garbabi": [{n:"Garbabi PHC", loc:"Garbabi Village", settlements:["Garbabi","Garbabi Gabas","Garin Garbabi"]}], "Adiyani": [{n:"Adiyani Health Post", loc:"Adiyani Village", settlements:["Adiyani","Adiyani Gabas","Katsalle"]}]},
+"Kazaure": {"Kazaure Central": [{n:"Kazaure General Hospital", loc:"Kazaure Town, Emir Road", settlements:["Kazaure Town","Kofar Gabas","Sabon Gari","Unguwar Sarki"]}, {n:"Kazaure PHC", loc:"Kazaure Town", settlements:["Kazaure Town","Kofar Yamma"]}], "Baauzini": [{n:"Baauzini PHC", loc:"Baauzini Village", settlements:["Baauzini","Baauzini Gabas","Garin Baauzini"]}], "Daba": [{n:"Daba Health Post", loc:"Daba Village", settlements:["Daba","Daba Gabas","Katsalle"]}]},
+"Gwaram": {"Gwaram Central": [{n:"Gwaram PHC", loc:"Gwaram Town", settlements:["Gwaram Town","Kofar Gabas","Sabon Gari"]}], "Basirka": [{n:"Basirka PHC", loc:"Basirka Village", settlements:["Basirka","Basirka Gabas","Garin Basirka"]}], "Dingaya": [{n:"Dingaya Health Post", loc:"Dingaya Village", settlements:["Dingaya","Dingaya Gabas","Katsalle"]}]},
+"Ringim": {"Ringim Central": [{n:"Ringim General Hospital", loc:"Ringim Town", settlements:["Ringim Town","Kofar Gabas","Sabon Gari"]}, {n:"Ringim PHC", loc:"Ringim Town", settlements:["Ringim Town","Kofar Yamma"]}], "Tofa": [{n:"Tofa PHC", loc:"Tofa Village", settlements:["Tofa","Tofa Gabas","Garin Tofa"]}], "Dabi": [{n:"Dabi Health Post", loc:"Dabi Village", settlements:["Dabi","Dabi Gabas","Katsalle"]}]},
+"Garki": {"Garki Central": [{n:"Garki PHC", loc:"Garki Town", settlements:["Garki Town","Kofar Gabas","Sabon Gari"]}], "Kanya": [{n:"Kanya PHC", loc:"Kanya Village", settlements:["Kanya","Kanya Gabas","Garin Kanya"]}], "Kore": [{n:"Kore Health Post", loc:"Kore Village", settlements:["Kore","Kore Gabas","Katsalle"]}]},
+"Kirikasama": {"Kirikasama Central": [{n:"Kirikasama PHC", loc:"Kirikasama Town", settlements:["Kirikasama Town","Kofar Gabas","Sabon Gari"]}], "Baturiya": [{n:"Baturiya PHC", loc:"Baturiya Village", settlements:["Baturiya","Baturiya Gabas","Garin Baturiya"]}], "Madachi": [{n:"Madachi Health Post", loc:"Madachi Village", settlements:["Madachi","Madachi Gabas","Katsalle"]}]},
+"Sule Tankarkar": {"Sule Tankarkar Central": [{n:"Sule Tankarkar PHC", loc:"Sule Tankarkar Town", settlements:["Sule Tankarkar Town","Kofar Gabas","Sabon Gari"]}], "Albasu": [{n:"Albasu PHC", loc:"Albasu Village", settlements:["Albasu","Albasu Gabas","Garin Albasu"]}], "Dangwalar": [{n:"Dangwalar Health Post", loc:"Dangwalar Village", settlements:["Dangwalar","Dangwalar Gabas","Katsalle"]}]},
+"Jahun": {"Jahun Central": [{n:"Jahun General Hospital", loc:"Jahun Town", settlements:["Jahun Town","Kofar Gabas","Sabon Gari"]}, {n:"Jahun PHC", loc:"Jahun Town", settlements:["Jahun Town","Kofar Yamma"]}], "Gauza": [{n:"Gauza PHC", loc:"Gauza Village", settlements:["Gauza","Gauza Gabas","Garin Gauza"]}], "Aujara": [{n:"Aujara Health Post", loc:"Aujara Village", settlements:["Aujara","Aujara Gabas","Katsalle"]}]}
+};
+var currentLGA = "";
+function getStatus(v){ if(v>=80) return '<span class="badge green">GREEN - PASSED</span>'; if(v>=50) return '<span class="badge yellow">YELLOW</span>'; return '<span class="badge red">RED - URGENT</span>'; }
+function showLGA(name,fully,partially,notv){ currentLGA=name; var html='<div class="box"><h3>'+name+' LGA</h3><p>Fully: <b>'+fully+'%</b> '+getStatus(fully)+'</p><div class="barrow"><div class="track"><div class="fill" style="width:'+fully+'%;background:'+(fully>=80?'#0b5e2e':fully>=50?'#f2a900':'#d64541')+'"></div></div><span class="val">'+fully+'%</span></div><p>Partially: '+partially+'% | Not: '+notv+'%</p>'; if(fully<50){ html+='<div class="alert"><b>🚨 ACTION:</b> Send outreach to '+name+' TODAY. '+partially+'% did not complete.</div>'; } else { html+='<div class="success"><b>✅ GOOD:</b> '+name+' is doing well!</div>'; } html+='<p>👇 <b>Now select Ward below to see Facilities + Settlements:</b></p></div>'; document.getElementById('searchResult').innerHTML=html;
+var wards = lgaWards[name]; var wd=document.getElementById('wardDropdown'); wd.innerHTML='<option value="">-- Select Ward in '+name+' --</option>'; for(var w in wards){ wd.innerHTML+='<option value="'+w+'">'+w+' Ward</option>'; } document.getElementById('wardSection').style.display='block'; document.getElementById('facilitySection').style.display='none'; document.getElementById('wardResult').innerHTML=''; document.getElementById('facilityResult').innerHTML='';
+}
+function selectLGA(){ var name=document.getElementById('lgaDropdown').value; if(!name) return; for(var i=0;i<data.length;i++){ if(data[i][0]===name){ showLGA(data[i][0],data[i][1],data[i][2],data[i][3]); return; } } }
+function selectWard(){ var ward=document.getElementById('wardDropdown').value; if(!ward) return; var facs=lgaWards[currentLGA][ward]; var h='<div class="success">📍 <b>'+ward+' Ward</b> in <b>'+currentLGA+' LGA</b> - '+facs.length+' Facilities Found:</div>'; for(var i=0;i<facs.length;i++){ h+='<div class="fac"><b>🏥 '+facs[i].n+'</b><br>📍 Location: '+facs[i].loc+'<br>Ward: '+ward+' | LGA: '+currentLGA+'<br><span class="badge green">OPEN - Vaccination Available</span><br><b>🏘️ Settlements under this Facility:</b>'; for(var s=0;s<facs[i].settlements.length;s++){ h+='<div class="settle">🏘️ '+facs[i].settlements[s]+' Settlement - Ward: '+ward+'</div>'; } h+='</div>'; } document.getElementById('wardResult').innerHTML='<p>Selected Ward: <b>'+ward+'</b></p>'; document.getElementById('facilityResult').innerHTML=h; document.getElementById('facilitySection').style.display='block'; }
+function renderAll(){ var h=''; for(var i=0;i<data.length;i++){ var v=data[i][1]; var c=v>=80?'#0b5e2e':v>=50?'#f2a900':'#d64541'; h+='<div class="row"><span class="lbl">'+data[i][0]+' '+getStatus(v)+'</span><div class="barrow"><div class="track"><div class="fill" style="width:'+v+'%;background:'+c+'"></div></div><span class="val">'+v+'%</span></div></div>'; } document.getElementById('allLGAs').innerHTML=h; } renderAll();
+function loadRegWards(){ var lga=document.getElementById('lgaSelect').value; var rw=document.getElementById('regWard'); var rf=document.getElementById('regFacility'); var rs=document.getElementById('regSettlement'); rw.innerHTML='<option value="">-- Select Ward --</option>'; rf.innerHTML='<option value="">-- First Select Ward --</option>'; rs.innerHTML='<option value="">-- First Select Facility --</option>'; if(!lga) return; var wards=lgaWards[lga]; for(var w in wards){ rw.innerHTML+='<option value="'+w+'">'+w+' Ward</option>'; } }
+function loadRegFacilities(){ var lga=document.getElementById('lgaSelect').value; var ward=document.getElementById('regWard').value; var rf=document.getElementById('regFacility'); var rs=document.getElementById('regSettlement'); rf.innerHTML='<option value="">-- Select Facility --</option>'; rs.innerHTML='<option value="">-- First Select Facility --</option>'; if(!ward) return; var facs=lgaWards[lga][ward]; for(var i=0;i<facs.length;i++){ rf.innerHTML+='<option value="'+i+'">'+facs[i].n+' - '+facs[i].loc+'</option>'; } }
+function loadRegSettlements(){ var lga=document.getElementById('lgaSelect').value; var ward=document.getElementById('regWard').value; var facIdx=document.getElementById('regFacility').value; var rs=document.getElementById('regSettlement'); rs.innerHTML='<option value="">-- Select Settlement --</option>'; if(facIdx===""||facIdx===null) return; var facs=lgaWards[lga][ward]; var fac=facs[facIdx]; for(var i=0;i<fac.settlements.length;i++){ rs.innerHTML+='<option value="'+fac.settlements[i]+'">'+fac.settlements[i]+' Settlement</option>'; } }
+function addChild(){ var n=document.getElementById('childName').value; var l=document.getElementById('lgaSelect').value; var w=document.getElementById('regWard').value; var fIdx=document.getElementById('regFacility').value; var s=document.getElementById('regSettlement').value; var v=document.getElementById('vaccine').value; var d=document.getElementById('nextDate').value; var p=document.getElementById('phone').value; if(!n){ alert('Please enter child name'); return; } if(!l||!w||fIdx===""||!s){ alert('Please select LGA, Ward, Facility and Settlement'); return; } var fText=lgaWards[l][w][fIdx].n+' - '+lgaWards[l][w][fIdx].loc; document.getElementById('childMsg').innerHTML='<div class="success">✅ '+n+' registered!<br>LGA: '+l+'<br>Ward: '+w+'<br>Facility: '+fText+'<br>Settlement: '+s+'<br>Next: '+v+' on '+d+'<br>SMS will be sent to '+p+'</div>'; document.getElementById('childList').innerHTML+='<div class="child"><b>'+n+'</b><br>📍 '+fText+'<br>🏘️ Settlement: '+s+'<br>Ward: '+w+' | LGA: '+l+'<br>Next: '+v+' | Date: '+d+'<br><span class="badge yellow">PENDING</span> <button onclick="this.parentElement.innerHTML=\'<b>'+n+'</b> - COMPLETED ✅\'" style="background:#0b5e2e;margin-top:8px">Mark as Vaccinated ✅</button></div>'; }
+function sendSMS(){ document.getElementById('smsMsg').innerHTML='<div class="success">✅ SMS SENT! Mother will receive reminder tomorrow by 8am.</div>'; }
+</script>
+</body>
+</html>
