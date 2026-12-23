@@ -1,17 +1,8 @@
 
-# Analysis of Childhood Immunization Coverage in Jigawa State 2026
+# Analysis of Childhood Immunization Coverage in Jigawa State
 
 ## Project Title
-Analysis of Childhood Immunization Coverage in Jigawa State 2026 using Data Science with Python
-
-## Abstract
-This study analysed immunization coverage for 27 LGAs in Jigawa State, Jan-Nov 2026.
-Total target: 249,800 children under 1 year.
-BCG: 81.1%, Penta3: 67.1%, Measles: 59.2%, Fully Immunized: 54.9%
-Dropout BCG to Measles: 27.4%
-Highest: Dutse 67.4%, Lowest: Birnin Kudu 44.0%
-
-Note: Dataset is simulated sample for 2026 for demonstration, validated against NDHS 2024. Not official DHIS2 figures.
+Analysis of Childhood Immunization Coverage in Jigawa State 2026 using Data Science with Pytho
 
 ## Tools Used
 - Python
