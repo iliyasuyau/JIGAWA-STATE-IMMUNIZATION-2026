@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><head><title>Iliyasu Yau - Jigawa Immunization</title>
+<style>body{margin:0;background:black;text-align:center}
+img{width:100%;height:100vh;object-fit:contain}
+button{position:fixed;bottom:20px;padding:15px 30px;font-size:20px;background:#0d47a1;color:white;border:none;border-radius:10px}
+#prev{left:20px}#next{right:20px}</style></head>
+<body><img id="slide" src="slide_1.png">
+<button id="prev" onclick="change(-1)">BACK</button>
+<button id="next" onclick="change(1)">NEXT</button>
+<script>let n=1;function change(x){n+=x;if(n<1)n=5;if(n>5)n=1;document.getElementById('slide').src='slide_'+n+'.png';}</script>
+</body></html>
